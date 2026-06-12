@@ -1,0 +1,31 @@
+#pragma once
+#define SHHH_DEVICE_NAME    L"\\Device\\Shhh"
+#define SHHH_DOSDEVICE_NAME L"\\DosDevices\\Shhh"
+#define SHHH_USERMODE_PATH  L"\\\\.\\Shhh"
+
+#define MAX_OWNER_NAME_LEN   64
+#define MAX_PROCESS_NAME_LEN 64
+#define MAX_HOOKS            16
+#define MAX_FILTERS          64
+
+#define IOCTL_SHHH_ADD_OWNER     CTL_CODE(FILE_DEVICE_UNKNOWN, 0x800, METHOD_BUFFERED, FILE_ANY_ACCESS)
+#define IOCTL_SHHH_REMOVE_OWNER  CTL_CODE(FILE_DEVICE_UNKNOWN, 0x801, METHOD_BUFFERED, FILE_ANY_ACCESS)
+#define IOCTL_SHHH_ADD_TARGET    CTL_CODE(FILE_DEVICE_UNKNOWN, 0x802, METHOD_BUFFERED, FILE_ANY_ACCESS)
+#define IOCTL_SHHH_REMOVE_TARGET CTL_CODE(FILE_DEVICE_UNKNOWN, 0x803, METHOD_BUFFERED, FILE_ANY_ACCESS)
+#define IOCTL_SHHH_CLEAR_ALL     CTL_CODE(FILE_DEVICE_UNKNOWN, 0x804, METHOD_BUFFERED, FILE_ANY_ACCESS)
+#define IOCTL_SHHH_LIST          CTL_CODE(FILE_DEVICE_UNKNOWN, 0x805, METHOD_BUFFERED, FILE_ANY_ACCESS)
+
+typedef struct _SHHH_OWNER {
+    char Name[MAX_OWNER_NAME_LEN];          // ANSI, null-term, e.g. "testDriver.sys"
+} SHHH_OWNER;
+
+typedef struct _SHHH_TARGET {
+    wchar_t Name[MAX_PROCESS_NAME_LEN];     // UTF-16, null-term, e.g. L"target.exe"
+} SHHH_TARGET;
+
+typedef struct _SHHH_STATUS {
+    unsigned long OwnerCount;
+    unsigned long TargetCount;
+    char    Owners[MAX_HOOKS][MAX_OWNER_NAME_LEN];
+    wchar_t Targets[MAX_FILTERS][MAX_PROCESS_NAME_LEN];
+} SHHH_STATUS;

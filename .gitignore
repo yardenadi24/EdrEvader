@@ -1,0 +1,30 @@
+# Build output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+*.vcxproj.filters.user
+
+# Driver artifacts
+*.cer
+*.pdb
+*.ilk
+*.obj
+*.exp
+*.lib
+*.log
+*.tlog
+*.idb
+*.pch
+*.cache
+
+# WDK
+Package/
+DriverTest/
